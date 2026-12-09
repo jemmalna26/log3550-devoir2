@@ -2,6 +2,7 @@
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 
 from app import models  # importé pour que la table Livre soit connue
 from app.database import charger_livres_depart, creer_tables
@@ -27,6 +28,16 @@ app = FastAPI(
     ),
     version="1.0.0",
     lifespan=lifespan,
+)
+
+# CORS : seule la page du frontend a le droit d'appeler l'API depuis un navigateur
+ORIGINE_FRONTEND = "http://127.0.0.1:5500"
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[ORIGINE_FRONTEND],
+    allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE"],
+    allow_headers=["Content-Type"],
 )
 
 # Branchement des routes des livres

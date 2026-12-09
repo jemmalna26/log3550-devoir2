@@ -1,0 +1,174 @@
+:root {
+    --couleur-fond: #f5f7fa;
+  --couleur-texte: #1f2937;
+  --couleur-principale: #1e3a8a;
+  --couleur-sur-principale: #ffffff;
+  --espace-petit: 0.5rem;
+  --espace-moyen: 1rem;
+  --espace-grand: 2rem;
+  --couleur-survol: #2563eb;
+  --couleur-focus: #f59e0b;
+  --couleur-carte: #ffffff;
+}
+
+
+body {
+  background-color: var(--couleur-fond);
+  color: var(--couleur-texte);
+  font-family: Arial, sans-serif;
+}
+header {
+  background-color: var(--couleur-principale);
+  color: var(--couleur-sur-principale);
+  padding: var(--espace-moyen);
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: var(--espace-moyen);
+  padding: 0;
+}
+
+nav a {
+  color: var(--couleur-sur-principale);
+}
+main {
+  max-width: 70rem;
+  margin: 0 auto;
+  padding: var(--espace-moyen);
+}
+
+section {
+  margin-bottom: var(--espace-grand);
+}
+
+.outils {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espace-moyen);
+}
+
+button {
+  background-color: var(--couleur-principale);
+  color: var(--couleur-sur-principale);
+  border: none;
+  border-radius: 0.375rem;
+  padding: var(--espace-petit) var(--espace-moyen);
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: var(--couleur-survol);
+}
+
+button:disabled {
+  background-color: #9ca3af;
+  cursor: not-allowed;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--couleur-focus);
+  outline-offset: 2px;
+}
+#formulaire-ajout div {
+  margin-bottom: var(--espace-moyen);
+}
+
+#formulaire-ajout label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 0.25rem;
+}
+
+#formulaire-ajout input[type="checkbox"] + label {
+  display: inline;
+  font-weight: normal;
+}
+
+#formulaire-ajout input[type="text"],
+#formulaire-ajout input[type="number"],
+#formulaire-ajout select {
+  width: 100%;
+  max-width: 25rem;
+  padding: var(--espace-petit);
+  font-size: 1rem;
+  border: 1px solid #9ca3af;
+  border-radius: 0.375rem;
+}
+
+.erreur {
+  color: #b91c1c;
+  font-size: 0.875rem;
+  margin: 0.25rem 0 0;
+}
+#liste-livres {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--espace-moyen);
+  margin-top: var(--espace-moyen);
+}
+
+.carte {
+  background-color: var(--couleur-carte);
+  border: 1px solid #d1d5db;
+  border-radius: 0.5rem;
+  padding: var(--espace-moyen);
+}
+
+.carte:hover {
+  border-color: var(--couleur-principale);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.carte h3 {
+  margin: 0 0 var(--espace-petit);
+  color: var(--couleur-principale);
+}
+
+.carte p {
+  margin: 0;
+}
+.etiquette {
+  display: inline-block;
+  margin-top: var(--espace-petit);
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: bold;
+}
+
+.etiquette-dispo {
+  background-color: #dcfce7;
+  color: #166534;
+}
+
+.etiquette-emprunte {
+  background-color: #fee2e2;
+  color: #991b1b;
+}
+.bouton-supprimer {
+  display: block;
+  margin-top: var(--espace-moyen);
+  background-color: #b91c1c;
+}
+
+.bouton-supprimer:hover {
+  background-color: #991b1b;
+}
+
+@media (min-width: 600px) {
+  #liste-livres {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 960px) {
+  #liste-livres {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

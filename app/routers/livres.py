@@ -37,7 +37,7 @@ def enregistrer(session: Session, livre: Livre) -> Livre:
     return livre
 
 
-@router.get("/{id}", response_model=LivreRead, summary="Lire un livre", responses=ERREUR_404)
+@router.get("", response_model=list[LivreRead], summary="Lister les livres")
 def lister_livres(
     q: str | None = Query(default=None, description="Texte cherché dans le titre ou l'auteur"),
     categorie: Categorie | None = Query(default=None, description="Filtrer par catégorie"),
