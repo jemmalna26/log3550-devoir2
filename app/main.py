@@ -4,7 +4,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 
 from app import models  # importé pour que la table Livre soit connue
-from app.database import creer_tables
+from app.database import charger_livres_depart, creer_tables
 from app.routers import livres
 
 
@@ -12,6 +12,7 @@ from app.routers import livres
 async def lifespan(app: FastAPI):
     """Actions exécutées au démarrage et à l'arrêt de l'API."""
     creer_tables()  # au démarrage : création des tables si besoin
+    charger_livres_depart()  # puis ajout des livres de départ si la table est vide
     yield  # l'API tourne et répond aux requêtes
 
 
