@@ -5,6 +5,7 @@ from fastapi import FastAPI
 
 from app import models  # importé pour que la table Livre soit connue
 from app.database import creer_tables
+from app.routers import livres
 
 
 @asynccontextmanager
@@ -22,8 +23,11 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
+# Branchement des routes des livres
+app.include_router(livres.router)
 
-@app.get("/sante")
+
+@app.get("/sante", tags=["Santé"], summary="Vérifier l'état de l'API")
 def sante():
-    """Vérifie que l'API fonctionne."""
+    """Renvoie {"statut": "ok"} si l'API fonctionne."""
     return {"statut": "ok"}
