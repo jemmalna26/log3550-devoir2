@@ -1,0 +1,12 @@
+# Environnement virtuel (ne pas remettre)
+.venv/
+
+# Fichiers temporaires créés par Python
+__pycache__/
+*.pyc
+
+# Dossier temporaire de pytest
+.pytest_cache/
+
+# Bases de données SQLite (aucune base dans le dépôt)
+*.db
