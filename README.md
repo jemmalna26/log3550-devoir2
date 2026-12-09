@@ -110,7 +110,7 @@ Une opération est idempotente si la répéter donne le même état final qu'une
 
 ## Dépôt Git
 
-À COMPLÉTER : lien du dépôt GitHub
+https://github.com/jemmalna26/log3550-devoir2
 
 ## Captures d'écran
 
