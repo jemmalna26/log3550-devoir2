@@ -19,7 +19,12 @@ async def lifespan(app: FastAPI):
 # Création de l'application FastAPI
 app = FastAPI(
     title="API Bibliothèque",
-    description="Backend du catalogue de livres (LOG3550, Devoir 2)",
+        description=(
+        "API REST de la bibliothèque (LOG3550, Devoir 2).\n\n"
+        "Elle permet de **lister**, **lire**, **ajouter**, **remplacer**, **modifier** "
+        "et **supprimer** des livres, enregistrés dans une base SQLite.\n\n"
+        "Catégories possibles : roman, science, histoire, informatique, autre."
+    ),
     version="1.0.0",
     lifespan=lifespan,
 )
