@@ -5,7 +5,7 @@ from sqlmodel import Session, col, or_, select
 
 from app.database import get_session
 from app.models import Categorie, Livre
-from app.schemas import LivreCreate, LivreRead
+from app.schemas import LivreCreate, LivreRead, LivreUpdate
 
 router = APIRouter(prefix="/livres", tags=["Livres"])
 
@@ -64,3 +64,30 @@ def creer_livre(donnees: LivreCreate, response: Response, session: Session = Dep
     livre = enregistrer(session, livre)
     response.headers["Location"] = f"/livres/{livre.id}"
     return livre
+
+
+
+@router.put("/{id}", response_model=LivreRead, summary="Remplacer un livre")
+def remplacer_livre(id: int, donnees: LivreCreate, session: Session = Depends(get_session)):
+    """Remplace tous les champs d'un livre (404 s'il n'existe pas, 409 si l'ISBN est déjà pris)."""
+    livre = trouver_livre(session, id)
+    for champ, valeur in donnees.model_dump().items():
+        setattr(livre, champ, valeur)
+    return enregistrer(session, livre)
+
+
+@router.patch("/{id}", response_model=LivreRead, summary="Modifier une partie d'un livre")
+def modifier_livre(id: int, donnees: LivreUpdate, session: Session = Depends(get_session)):
+    """Modifie seulement les champs envoyés (404 s'il n'existe pas, 409 si l'ISBN est déjà pris)."""
+    livre = trouver_livre(session, id)
+    for champ, valeur in donnees.model_dump(exclude_unset=True).items():
+        setattr(livre, champ, valeur)
+    return enregistrer(session, livre)
+
+
+@router.delete("/{id}", status_code=status.HTTP_204_NO_CONTENT, summary="Supprimer un livre")
+def supprimer_livre(id: int, session: Session = Depends(get_session)):
+    """Supprime un livre (204 si réussi, 404 s'il n'existe pas)."""
+    livre = trouver_livre(session, id)
+    session.delete(livre)
+    session.commit()

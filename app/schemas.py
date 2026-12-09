@@ -67,6 +67,15 @@ class LivreUpdate(BaseModel):
         return verifier_annee(valeur)
 
 
+
+    @field_validator("titre", "auteur", "annee", "categorie", "disponible")
+    @classmethod
+    def pas_de_null(cls, valeur):
+        if valeur is None:
+            raise ValueError("Ce champ ne peut pas être null")
+        return valeur    
+
+
 class LivreRead(LivreBase):
     """Livre renvoyé par l'API, avec son identifiant."""
 
