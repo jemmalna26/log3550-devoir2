@@ -59,9 +59,10 @@
                     <label for="filtre-dispo">Disponibles seulement</label>
                 </div>
 
-                <button type="button" id="btn-reinitialiser">Réinitialiser</button>
+                <button type="button" id="btn-reinitialiser">Réinitialiser les filtres</button>
 
             </div>
+            <p id="etat-api" aria-live="polite"></p>
             <p id="compteur" aria-live="polite"></p>
             <div id="liste-livres"></div>
         </section>
@@ -107,6 +108,7 @@
                     <label for="disponible">Disponible</label>
                 </div>
 
+                <p class="erreur" id="erreur-formulaire" aria-live="polite"></p>
                 <button type="submit">Ajouter</button>
 
             </form>
@@ -115,9 +117,8 @@
     </main>
 
     <footer>
-        <p>LOG3550 Développement web · ISTEAH · Devoir 1</p>
+        <p>LOG3550 Développement web · ISTEAH · Devoir 2</p>
     </footer>
-    <script src="js/data.js"></script>
     <script src="js/app.js"></script>
 
 </body>
